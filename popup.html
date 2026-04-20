@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PS Sales Cockpit</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="brand">
+        <div class="brand__logo" aria-hidden="true">PS</div>
+        <div class="brand__text">
+          <h1>PS SALES COCKPIT</h1>
+          <p>ENTERPRISE SALES HUB</p>
+        </div>
+      </div>
+    </header>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab tab--active" role="tab" data-tab="dashboard">Dashboard</button>
+      <button class="tab" role="tab" data-tab="sales-ki">Sales KI</button>
+      <button class="tab" role="tab" data-tab="sales-flows">Sales Flows</button>
+      <button class="tab" role="tab" data-tab="kunden">TOP 20 Kunden</button>
+      <button class="tab" role="tab" data-tab="fokus">Sales Fokus</button>
+      <button class="tab" role="tab" data-tab="settings">Einstellungen</button>
+    </nav>
+
+    <main class="content">
+      <!-- DASHBOARD -->
+      <section class="panel panel--active" data-panel="dashboard">
+        <h2 class="section-title">SCHNELLSTART &mdash; SALES PLATTFORMEN</h2>
+        <div class="tile-grid" id="dashboard-grid"></div>
+
+        <h2 class="section-title">REPORTING &amp; ANALYTICS</h2>
+        <div class="tile-grid" id="reporting-grid"></div>
+
+        <h2 class="section-title">IHR SALES-ARBEITSPLATZ</h2>
+        <div class="status-card">
+          <div class="status-row">
+            <span class="status-row__label">Pipeline-Hygiene</span>
+            <span class="status-pill status-pill--check" data-action="open-msd">PRUEFEN</span>
+          </div>
+          <div class="status-row">
+            <span class="status-row__label">Sales Empowerment</span>
+            <span class="status-pill status-pill--active">AKTIV</span>
+          </div>
+        </div>
+
+        <h2 class="section-title">WISSEN &amp; RICHTLINIEN</h2>
+        <div class="link-grid">
+          <a class="link-tile" href="https://tuev-sued.sharepoint.com/sites/AIHUB" target="_blank" rel="noopener">AI HUB oeffnen</a>
+          <a class="link-tile" id="link-roxtra" target="_blank" rel="noopener">RoXtra &mdash; KI-Richtlinie</a>
+          <a class="link-tile" href="https://tuev-sued.sharepoint.com/sites/AIHUB" target="_blank" rel="noopener">Sales Newsletter abonnieren</a>
+          <a class="link-tile" href="mailto:automation_ps@enterprise.com?subject=%23Feedback%20Sales%20Cockpit%23" rel="noopener">Feedback senden</a>
+        </div>
+      </section>
+
+      <!-- SALES KI -->
+      <section class="panel" data-panel="sales-ki">
+        <h2 class="section-title">KI-WERKZEUGE</h2>
+        <div class="tile-grid" id="ki-tools-grid"></div>
+
+        <h2 class="section-title">PROMPT-BIBLIOTHEK &mdash; ENTLANG DER WERTSCHOEPFUNGSKETTE</h2>
+        <div class="filter-bar" id="prompt-filter"></div>
+        <div class="prompt-list" id="prompt-list"></div>
+      </section>
+
+      <!-- SALES FLOWS -->
+      <section class="panel" data-panel="sales-flows">
+        <h2 class="section-title">AUTOMATISIERTE SALES FLOWS</h2>
+        <p class="panel-intro">Zentrale Auslesungen fuer wiederkehrende Vertriebsprozesse. Mit einem Klick wird der jeweilige Flow per Mail an die Process-Automation-Inbox angestossen.</p>
+        <div class="flow-list" id="flow-list"></div>
+      </section>
+
+      <!-- KUNDEN -->
+      <section class="panel" data-panel="kunden">
+        <div id="kunden-overview">
+          <h2 class="section-title">TOP 20 KUNDEN &mdash; FOKUSPORTFOLIO</h2>
+          <p class="panel-intro">Strategische Schluesselkunden mit hinterlegtem Account-Steckbrief. Klick auf einen Kunden oeffnet das Kurzprofil; ueber die Buttons springen Sie direkt in MSD oder den SharePoint-Account-Plan.</p>
+          <input type="search" class="search-input" id="kunden-search" placeholder="Kunde suchen ..." />
+          <ul class="customer-list" id="customer-list"></ul>
+        </div>
+        <div id="kunden-detail" class="hidden">
+          <button class="back-btn" id="kunden-back">&larr; Zur Kundenliste</button>
+          <div id="kunden-detail-content"></div>
+        </div>
+      </section>
+
+      <!-- FOKUS -->
+      <section class="panel" data-panel="fokus">
+        <h2 class="section-title">SALES FOKUS &mdash; JAHRESSTRATEGIE</h2>
+        <p class="panel-intro">Strategischer Vertriebsfokus und Budgetallokation pro Geschaeftsjahr. Klicken Sie auf ein Jahr fuer die Detailbeschreibung.</p>
+        <div class="year-grid" id="year-grid"></div>
+        <div class="focus-detail" id="focus-detail"></div>
+      </section>
+
+      <!-- SETTINGS -->
+      <section class="panel" data-panel="settings">
+        <h2 class="section-title">EINSTELLUNGEN</h2>
+        <div class="settings-card">
+          <label class="setting-row">
+            <span>Standard-KI-Tool fuer Prompts</span>
+            <select id="default-ai">
+              <option value="copilot-m365">Microsoft 365 Copilot</option>
+              <option value="copilot-web">Microsoft Copilot (Web)</option>
+              <option value="researcher">Microsoft Researcher Agent</option>
+            </select>
+          </label>
+          <label class="setting-row">
+            <span>Automation-Inbox</span>
+            <input type="email" id="automation-inbox" value="automation_ps@enterprise.com" />
+          </label>
+          <label class="setting-row">
+            <span>RoXtra KI-Richtlinie URL</span>
+            <input type="url" id="roxtra-url" value="https://roxtra.tuev-sued.com/Roxtra/index.aspx" />
+          </label>
+          <button class="primary-btn" id="save-settings">Speichern</button>
+          <p class="settings-hint" id="settings-hint"></p>
+        </div>
+
+        <h2 class="section-title">UEBER DAS COCKPIT</h2>
+        <div class="about-card">
+          <p><strong>PS Sales Cockpit</strong> &mdash; Enterprise-Sales-Hub fuer den schnellen Zugriff auf alle vertrieblich relevanten Plattformen, Promptvorlagen und Prozessflows.</p>
+          <p>v1.0.0 &middot; Manifest V3 &middot; Edge / Chrome / Brave</p>
+          <p>by <strong>Daniel Plum</strong>, PS AI HUB</p>
+          <a class="link-tile link-tile--inline" href="https://tuev-sued.sharepoint.com/sites/AIHUB" target="_blank" rel="noopener">AI HUB oeffnen &rarr;</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <span>by PS Sales Cockpit</span>
+      <a href="https://tuev-sued.sharepoint.com/sites/AIHUB" target="_blank" rel="noopener">AI HUB oeffnen &rarr;</a>
+    </footer>
+
+    <script src="data.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>
