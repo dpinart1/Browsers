@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PS Sales Cockpit</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <div class="brand-badge">PS</div>
+      <div class="brand-text">
+        <h1>PS SALES COCKPIT</h1>
+        <p>ZENTRALES VERTRIEBS-COCKPIT</p>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-tab="dashboard" role="tab">Dashboard</button>
+    <button class="tab" data-tab="sales-ki" role="tab">Sales KI</button>
+    <button class="tab" data-tab="flows" role="tab">Flows</button>
+    <button class="tab" data-tab="kunden" role="tab">TOP 20</button>
+    <button class="tab" data-tab="fokus" role="tab">Fokus</button>
+    <button class="tab" data-tab="settings" role="tab">Einstellungen</button>
+  </nav>
+
+  <main class="content">
+    <!-- DASHBOARD -->
+    <section class="panel active" id="tab-dashboard" role="tabpanel">
+      <h2 class="section-label">SCHNELLSTART &mdash; SALES-SYSTEME</h2>
+      <div class="tool-grid" id="grid-systems"></div>
+
+      <h2 class="section-label">REPORTING &amp; ANALYTICS</h2>
+      <div class="tool-grid" id="grid-analytics"></div>
+
+      <h2 class="section-label">WISSEN &amp; GOVERNANCE</h2>
+      <div class="tool-grid tool-grid--compact" id="grid-knowledge"></div>
+    </section>
+
+    <!-- SALES KI -->
+    <section class="panel" id="tab-sales-ki" role="tabpanel">
+      <h2 class="section-label">KI-ARBEITSPLATZ</h2>
+      <div class="tool-grid" id="grid-ai-tools"></div>
+
+      <h2 class="section-label">PROMPT-BIBLIOTHEK &mdash; ENTLANG DER WERTSCHOEPFUNGSKETTE</h2>
+      <div class="prompt-filters">
+        <button class="chip active" data-filter="all">Alle</button>
+        <button class="chip" data-filter="preparation">Gespraechsvorbereitung</button>
+        <button class="chip" data-filter="communication">Text &amp; Mail</button>
+        <button class="chip" data-filter="analysis">Datenanalyse</button>
+        <button class="chip" data-filter="research">Kunden &amp; Wettbewerber</button>
+        <button class="chip" data-filter="offer">Angebot &amp; Abschluss</button>
+        <button class="chip" data-filter="followup">Follow-Up &amp; Retention</button>
+      </div>
+      <div class="prompt-list" id="prompt-list"></div>
+    </section>
+
+    <!-- FLOWS -->
+    <section class="panel" id="tab-flows" role="tabpanel">
+      <h2 class="section-label">SALES-FLOWS &mdash; AUTOMATISIERTE PROZESSE</h2>
+      <div class="flow-list" id="flow-list"></div>
+    </section>
+
+    <!-- TOP 20 KUNDEN -->
+    <section class="panel" id="tab-kunden" role="tabpanel">
+      <div id="kunden-list-view">
+        <h2 class="section-label">TOP 20 &mdash; STRATEGISCHE KUNDEN</h2>
+        <div class="search-wrap">
+          <input type="search" id="customer-search" placeholder="Kunde suchen &hellip;" />
+        </div>
+        <div class="customer-list" id="customer-list"></div>
+      </div>
+      <div id="kunden-detail-view" class="hidden">
+        <button class="back-btn" id="customer-back">&larr; Zurueck zur Liste</button>
+        <div id="customer-detail"></div>
+      </div>
+    </section>
+
+    <!-- FOKUS -->
+    <section class="panel" id="tab-fokus" role="tabpanel">
+      <h2 class="section-label">SALES-FOKUS &mdash; JAHRESPLANUNG</h2>
+      <div class="year-tabs" id="year-tabs"></div>
+      <div class="focus-card" id="focus-card"></div>
+    </section>
+
+    <!-- SETTINGS -->
+    <section class="panel" id="tab-settings" role="tabpanel">
+      <h2 class="section-label">UEBER PS SALES COCKPIT</h2>
+      <div class="info-block">
+        <p>Zentrales Vertriebs-Cockpit fuer strukturierten Zugriff auf Sales-Systeme, KI-Workbench, Prompt-Bibliothek, Kunden-Intelligence, Sales-Flows und die strategische Jahresplanung.</p>
+      </div>
+      <h3 class="subsection-label">NUTZUNGSHINWEISE</h3>
+      <div class="info-block">
+        <p><strong>Datenanalyse</strong> wird an den dedizierten Microsoft Data Agent geroutet statt an den Copilot Chat.</p>
+        <p><strong>Kunden- und Wettbewerber-Recherche</strong> nutzt Microsoft Researcher fuer fundierte Deep-Dives.</p>
+        <p>Alle externen KI-Tools unterliegen der KI-Richtlinie (RoXtra). Sensible Daten vor der Eingabe pruefen.</p>
+      </div>
+      <h3 class="subsection-label">VERSION &amp; ENTWICKLER</h3>
+      <div class="info-block">
+        <p><strong>v1.0.0</strong> &middot; Manifest V3 &middot; Edge / Chrome / Brave</p>
+        <p>by <strong>PS AI HUB</strong></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <span class="footer-left">by PS AI HUB</span>
+    <a class="footer-right" href="https://tuev-sued.sharepoint.com/sites/AIHUB" target="_blank" rel="noopener">AI HUB oeffnen &rarr;</a>
+  </footer>
+
+  <script src="data/links.js"></script>
+  <script src="data/prompts.js"></script>
+  <script src="data/customers.js"></script>
+  <script src="data/focus.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
